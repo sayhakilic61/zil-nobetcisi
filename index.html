@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="İşitme engelliler için: kapı zilini öğrenir, çaldığında ekranı renkle doldurur ve telefonu titretir. Ses cihazdan çıkmaz.">
+<title>Zil Nöbetçisi</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body data-state="off">
+<main>
+  <section class="stage" aria-live="assertive">
+    <h1 id="title">Zil Nöbetçisi</h1>
+    <p id="sub">Kapı zilini öğret. Çaldığında ekran renk değiştirir, telefon titrer.</p>
+    <canvas id="wave" width="640" height="120" aria-hidden="true"></canvas>
+    <button id="main" type="button">Dinlemeye başla</button>
+    <p id="err" class="err" role="alert"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Tanıdığım sesler</h2>
+    <ul id="sounds"></ul>
+    <form id="teach">
+      <label for="name">Yeni ses öğret</label>
+      <div class="line">
+        <input id="name" maxlength="24" autocomplete="off" placeholder="Örneğin Kapı zili">
+        <button id="learn" type="submit">Öğret</button>
+      </div>
+      <p id="hint" class="hint" role="status">Öğret'e bas, sonra 4 saniye içinde zili bir kez çaldır.</p>
+    </form>
+
+    <h2>Uyarı biçimi</h2>
+    <label class="opt"><input type="checkbox" id="o-flash" checked> Ekran yanıp sönsün (saniyede bir, yavaş geçiş)</label>
+    <label class="opt"><input type="checkbox" id="o-vib" checked> Titreşim <span id="vib-no" hidden>(bu tarayıcı desteklemiyor)</span></label>
+    <label class="opt"><input type="checkbox" id="o-loud"> Tanımadığım yüksek seslerde de uyar</label>
+    <button id="try" type="button" class="quiet">Uyarıyı dene</button>
+
+    <h2>Son uyarılar</h2>
+    <ol id="log"><li>Henüz uyarı yok.</li></ol>
+
+    <h2>Bilmen gerekenler</h2>
+    <p><strong>Can güvenliği için tek başına güvenme.</strong> Duman alarmı desenini tanımaya çalışır ama sertifikalı bir cihaz değildir. Evinde ışıklı ya da titreşimli, onaylı bir duman alarmı bulundur.</p>
+    <p>Sayfa açık ve ekran açık kalmalı. Telefonu şarja takıp görebileceğin bir yere koy.</p>
+    <p>Mikrofon sesi kaydedilmez ve cihazından çıkmaz. Öğrettiğin sesin yalnızca sayısal parmak izi bu tarayıcıda saklanır.</p>
+  </section>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
